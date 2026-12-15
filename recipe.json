@@ -1,0 +1,62 @@
+{
+  "id": "apick-pdf-report-reader",
+  "bin": "pdf-report-reader",
+  "title": "PDF 보고서 텍스트 추출",
+  "description": "PDF 주소의 본문을 텍스트로 뽑아 쪽수와 글자 수를 표로 정리합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "url"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/web_parse_pdf",
+      "params": {
+        "url": "{input}"
+      },
+      "saveText": {
+        "path": [
+          "text",
+          "markdown",
+          "content"
+        ],
+        "ext": "txt"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "제목",
+      "path": [
+        "title",
+        "metadata.title"
+      ]
+    },
+    {
+      "name": "쪽수",
+      "path": [
+        "pages",
+        "page_count",
+        "metadata.pages"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "글자 수",
+      "path": [
+        "text",
+        "markdown",
+        "content"
+      ],
+      "fmt": "len"
+    },
+    {
+      "name": "저장 파일",
+      "path": [
+        "저장파일"
+      ]
+    }
+  ]
+}
